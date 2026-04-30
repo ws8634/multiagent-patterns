@@ -23,7 +23,7 @@ python -m mamodes --mode competition --scenario idea_evaluation --out competitio
 
 ### 运行测试
 ```bash
-python -m pytest tests/test_cli.py -v
+python -m unittest discover tests/ -v
 ```
 
 ## 项目简介
@@ -272,6 +272,13 @@ error: argument --mode/-m: invalid choice: 'invalid_mode' (choose from cooperati
 2. **无随机数或时间戳**: 报告内容稳定可比对
 3. **JSON与报告内容一致**: stdout报告与导出的JSON包含相同信息
 
+## 验收命令
+
+**唯一验收命令（等价于make test）：**
+```bash
+python -m unittest discover tests/ -v
+```
+
 ## 验证验收
 
 执行以下命令验证项目功能：
@@ -293,7 +300,7 @@ echo '{invalid json' > /tmp/bad.json
 python -m mamodes --mode cooperation --scenario-file /tmp/bad.json 2>&1; echo "Exit code: $?"
 
 # 5. 运行所有测试
-python -m pytest tests/test_cli.py -v
+python -m unittest discover tests/ -v
 ```
 
 ## 版本历史
